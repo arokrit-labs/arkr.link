@@ -10,6 +10,6 @@ RewriteRule ^projects/?$ https://arokrit.org/projects/ [R=301,L]
 RewriteRule ^about/?$ https://arokrit.org/about/ [R=301,L]
 RewriteRule ^writing/?$ https://loke.sh/tags/arokrit-labs/ [R=301,L]
 RewriteRule ^newsletter/?$ https://loke.sh/blog/newsletter/ [R=301,L]
-RewriteRule ^ideas/?$ https://docs.google.com/forms/d/e/1FAIpQLSd-y0kNqXMTacwvSKhWMvg1luyFqVubdRi4aRg_qljmxWAoqw/viewform?usp=dialog [R=301,L]
+RewriteRule ^ideas/?$ https://docs.google.com/forms/d/e/1FAIpQLSd-y0kNqXMTacwvSKhWMvg1luyFqVubdRi4aRg_qljmxWAoqw/viewform [R=301,L]
 
 ErrorDocument 404 /404.html

@@ -1,0 +1,103 @@
+name: Deploy arkr.link
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Confirm secrets target the arkr.link hosting directory and type DEPLOY'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    # For pushes, only the latest commit message is checked.
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy]')) || (github.event_name == 'workflow_dispatch' && inputs.confirm == 'DEPLOY'))
+    concurrency:
+      group: arkr-link-deployment
+      cancel-in-progress: false
+    runs-on: ubuntu-22.04
+    env:
+      HOST: ${{ secrets.DEPLOY_HOST }}
+      PORT: ${{ secrets.DEPLOY_PORT }}
+      USERNAME: ${{ secrets.DEPLOY_USER }}
+      WEB_ROOT: ${{ secrets.DEPLOY_WEB_ROOT }}
+      SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure SSH
+        run: bash scripts/configure-deploy-ssh.sh
+
+      - name: Package site and create manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          build="$RUNNER_TEMP/site-build"
+          mkdir "$build"
+          # Redirect-only site: no index.html, generator, or build step.
+          cp -a .htaccess 404.html favicon.ico styles.css theme.js public "$build/"
+          if [[ -n "$(find "$build" -type l -print -quit)" ]]; then
+            echo 'Symlinks are not allowed in the deployment package.' >&2
+            exit 1
+          fi
+          gcc -static -O2 -Wall -Wextra -Werror scripts/hostinger-exchange.c -o "$build/.deployment-exchange"
+          printf '{"site":"arkr-link","commit":"%s","run":"%s-%s"}\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$build/deployment-version.json"
+          (cd "$build" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/deployment-manifest"
+          cp "$RUNNER_TEMP/deployment-manifest" "$build/.deployment-manifest"
+
+      - name: Check Hostinger architecture and document root
+        shell: bash
+        run: |
+          set -euo pipefail
+          ssh -F "$RUNNER_TEMP/deploy-ssh/config" website \
+            bash -s -- "$WEB_ROOT" "$(uname -m)" < scripts/hostinger-preflight.sh
+
+      - name: Upload and verify staged site
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(dirname "$WEB_ROOT")/.static-release-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          tar -C "$RUNNER_TEMP/site-build" -cf - . | ssh -F "$RUNNER_TEMP/deploy-ssh/config" website \
+            "umask 022; mkdir '$stage' && tar -C '$stage' -xf - && cd '$stage' && sha256sum -c .deployment-manifest > /dev/null"
+
+      - name: Atomically exchange live and staged directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(dirname "$WEB_ROOT")/.static-release-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh -F "$RUNNER_TEMP/deploy-ssh/config" website \
+            "cd '$stage' && ./.deployment-exchange '$WEB_ROOT' '$stage' && rm -f '$WEB_ROOT/.deployment-exchange'"
+          echo 'Previous site retained until five minutes after live verification.'
+
+      - name: Verify the public site
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 10 -H 'Cache-Control: no-cache' \
+                "https://arkr.link/deployment-version.json?run=$expected&attempt=$attempt" |
+                python3 -c 'import json,sys; v=json.load(sys.stdin); sys.exit(v.get("site") != "arkr-link" or v.get("run") != sys.argv[1] or v.get("commit") != sys.argv[2])' "$expected" "$GITHUB_SHA"; then
+              echo 'New build is being served.'
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Public verification failed. The new site remains live; the previous site is retained in the release directory for manual recovery.' >&2
+          exit 1
+
+      - name: Wait five minutes and clean all old releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          sleep 300
+          ssh -F "$RUNNER_TEMP/deploy-ssh/config" website \
+            bash -s -- "$WEB_ROOT" "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" < scripts/hostinger-cleanup.sh
