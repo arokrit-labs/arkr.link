@@ -8,8 +8,8 @@ Plain HTML and CSS with Apache redirects configured in `.htaccess`.
 The 404 page mirrors the arokrit.org 404, including the light/dark theme
 toggle in `theme.js`.
 
-Run `python3 preview.py` and open http://localhost:8000/404.html.
-The local preview only previews the static 404 page; redirects require
+Run `python3 preview.py` and open http://localhost:8000/.
+The local preview serves the static front page and 404 page; redirects require
 Apache/Hostinger and are not emulated by `preview.py`.
 
 ### Deployment

@@ -76,6 +76,35 @@ nav a:hover, nav a[aria-current="page"], nav a[aria-current="true"] { text-decor
 .text-link span { display: inline-block; margin-left: 7px; color: var(--accent); font-family: Arial, sans-serif; }
 .prose { max-width: 630px; min-width: 0; font-size: 16.2px; line-height: 1.75; overflow-wrap: break-word; }
 
+/* Home page */
+.home-header { grid-template-columns: minmax(0, 1fr) auto; }
+.home-page { padding-block: clamp(32px, 4vw, 56px) 24px; }
+.home-content { max-width: 630px; }
+.home-content h1 { margin-bottom: 16px; font-size: clamp(33.3px, 4.8vw, 59.4px); }
+.home-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 11px 18px; background: var(--ink); color: var(--paper); font-size: 14.4px; text-decoration: none; }
+.home-cta span { color: var(--accent); font-family: Arial, sans-serif; }
+.home-cta:hover { background: var(--accent); color: var(--brand-white); }
+.home-cta:hover span { color: var(--brand-white); }
+.home-links { max-width: 630px; margin-top: 28px; }
+.section-label { margin: 0; font-size: clamp(20px, 2vw, 25px); font-weight: 400; line-height: 1.4; }
+.shortlink-list { list-style: none; padding: 0; margin: 10px 0 0; border-top: 1px solid var(--line); }
+.shortlink-item { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.shortlink-url { font-size: 13.5px; overflow-wrap: anywhere; }
+.shortlink-desc { color: var(--muted); font-size: 11.7px; }
+.copy-button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; }
+.copy-button[hidden] { display: none; }
+.copy-button:hover, .copy-button.is-copied { color: var(--ink); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.copy-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.copy-icon, .copy-check { transform-origin: center; transition: opacity 180ms ease, transform 180ms ease; }
+.copy-check { opacity: 0; transform: scale(0.6); }
+.is-copied .copy-icon { opacity: 0; transform: scale(0.6); }
+.is-copied .copy-check { opacity: 1; transform: scale(1); }
+.copy-status { font-size: 12.6px; color: var(--muted); overflow-wrap: anywhere; }
+.copy-status:not(:empty) { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .copy-icon, .copy-check { transition: none; }
+}
+
 /* Error page */
 .error-page { padding-block: calc(clamp(48px, 6vw, 88px) + 24px) 64px; }
 .error-content { max-width: 630px; }

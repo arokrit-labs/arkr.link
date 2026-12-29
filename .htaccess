@@ -1,7 +1,6 @@
 RewriteEngine On
 
 # Permanent redirects.
-RewriteRule ^$ https://arokrit.org/ [R=301,L]
 RewriteRule ^ananta/?$ https://arokrit.org/projects/001-ananta/ [R=301,L]
 RewriteRule ^001/?$ https://arokrit.org/projects/001-ananta/ [R=301,L]
 RewriteRule ^github/?$ https://github.com/arokrit-labs [R=301,L]
@@ -12,4 +11,4 @@ RewriteRule ^writing/?$ https://loke.sh/tags/arokrit-labs/ [R=301,L]
 RewriteRule ^newsletter/?$ https://loke.sh/blog/newsletter/ [R=301,L]
 RewriteRule ^ideas/?$ https://docs.google.com/forms/d/e/1FAIpQLSd-y0kNqXMTacwvSKhWMvg1luyFqVubdRi4aRg_qljmxWAoqw/viewform [R=301,L]
 
-ErrorDocument 404 /404.html
+ErrorDocument 404 https://arokrit.org/404.html
