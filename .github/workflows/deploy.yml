@@ -42,7 +42,7 @@ jobs:
           build="$RUNNER_TEMP/site-build"
           mkdir "$build"
           # Static site: no generator or build step.
-          cp -a index.html .htaccess 404.html styles.css theme.js copy.js public "$build/"
+          cp -a index.html .htaccess styles.css theme.js copy.js public "$build/"
           if [[ -n "$(find "$build" -type l -print -quit)" ]]; then
             echo 'Symlinks are not allowed in the deployment package.' >&2
             exit 1

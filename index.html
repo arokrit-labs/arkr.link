@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://arkr.link/">
     <script src="/theme.js"></script>
     <script src="/copy.js" defer></script>
-    <link rel="stylesheet" href="/styles.css?v=20261231-1">
+    <link rel="stylesheet" href="/styles.css?v=20261231-3">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -20,7 +20,8 @@
     <main id="main" class="container home-page">
       <div class="home-content">
         <h1>Short links for Arokrit Labs.</h1>
-        <p class="prose">Short, memorable links to projects, writing, and other resources from Arokrit Labs.</p>
+        <p class="prose">Arokrit Labs is an independent research and engineering initiative exploring complex technical problems across hardware, software, and intelligent systems.</p>
+        <p class="home-founder">By <a href="https://loke.sh/">Lokesh Kumar N.</a></p>
         <a class="home-cta" href="https://arokrit.org/">Visit arokrit.org <span aria-hidden="true">→</span></a>
       </div>
       <section class="home-links" aria-labelledby="links-heading">
@@ -28,15 +29,29 @@
           <h2 class="section-label" id="links-heading">Short links</h2>
           <p>Open a link or copy it to share.</p>
         </div>
-        <ul class="shortlink-list">
-          <li class="shortlink-item">
-            <span class="shortlink-desc">Project Ananta</span>
-            <div class="shortlink-action"><a class="shortlink-url" href="/ananta">arkr.link/ananta</a><button class="copy-button" type="button" data-copy="https://arkr.link/ananta" aria-label="Copy arkr.link/ananta link" title="Copy link" hidden></button></div>
-          </li>
-          <li class="shortlink-item">
-            <span class="shortlink-desc">Project Ananta (alias)</span>
-            <div class="shortlink-action"><a class="shortlink-url" href="/001">arkr.link/001</a><button class="copy-button" type="button" data-copy="https://arkr.link/001" aria-label="Copy arkr.link/001 link" title="Copy link" hidden></button></div>
-          </li>
+        <section class="link-group" aria-labelledby="project-links-heading">
+          <h3 class="link-group-heading" id="project-links-heading">Projects</h3>
+          <table class="project-links">
+            <thead>
+              <tr><th scope="col">Project number</th><th scope="col">Project</th><th scope="col">Short links</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>001</td>
+                <td>Project Ananta</td>
+                <td>
+                  <div class="project-link-list">
+                    <div class="shortlink-action"><a class="shortlink-url" href="/ananta">arkr.link/ananta</a><button class="copy-button" type="button" data-copy="https://arkr.link/ananta" aria-label="Copy arkr.link/ananta link" title="Copy link" hidden></button></div>
+                    <div class="shortlink-action"><a class="shortlink-url" href="/001">arkr.link/001</a><button class="copy-button" type="button" data-copy="https://arkr.link/001" aria-label="Copy arkr.link/001 link" title="Copy link" hidden></button></div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="link-group" aria-labelledby="other-links-heading">
+          <h3 class="link-group-heading" id="other-links-heading">Other links</h3>
+          <ul class="shortlink-list">
           <li class="shortlink-item">
             <span class="shortlink-desc">GitHub</span>
             <div class="shortlink-action"><a class="shortlink-url" href="/github">arkr.link/github</a><button class="copy-button" type="button" data-copy="https://arkr.link/github" aria-label="Copy arkr.link/github link" title="Copy link" hidden></button></div>
@@ -65,17 +80,15 @@
             <span class="shortlink-desc">Ideas form</span>
             <div class="shortlink-action"><a class="shortlink-url" href="/ideas">arkr.link/ideas</a><button class="copy-button" type="button" data-copy="https://arkr.link/ideas" aria-label="Copy arkr.link/ideas link" title="Copy link" hidden></button></div>
           </li>
-        </ul>
+          </ul>
+        </section>
         <div class="copy-status" role="status" aria-live="polite"></div>
       </section>
     </main>
     <footer class="site-footer container">
-      <p class="footer-brand"><span class="copyright">© 2026</span> AROKRIT<sup>™</sup> Labs <a class="footer-source" href="https://github.com/arokrit-labs/arkr.link" target="_blank" rel="noopener noreferrer">[Website source]</a></p>
+      <p class="footer-brand"><span class="copyright">© 2027</span> AROKRIT<sup>™</sup> Labs</p>
       <nav aria-label="Footer navigation">
-        <a href="mailto:hello@arokrit.org" aria-label="Email hello@arokrit.org" title="hello@arokrit.org">Email</a>
-        <a href="https://loke.sh/tags/arokrit-labs/" target="_blank" rel="noopener noreferrer">Writing <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
-        <a href="https://loke.sh/blog/newsletter/" target="_blank" rel="noopener noreferrer">Newsletter <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
-        <a href="https://github.com/arokrit-labs" target="_blank" rel="noopener noreferrer">GitHub <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+        <a href="https://github.com/arokrit-labs/arkr.link" target="_blank" rel="noopener noreferrer">Website source</a>
       </nav>
     </footer>
   </body>

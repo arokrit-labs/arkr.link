@@ -60,7 +60,7 @@ int main(int argc, char **argv)
     if (live.st_dev != staged.st_dev)
         fail("Live and staged directories must share a filesystem");
     const char *required[] = {
-        "index.html", "404.html", ".htaccess", "styles.css", "theme.js",
+        "index.html", ".htaccess", "styles.css", "theme.js",
         "deployment-version.json", ".deployment-manifest", ".deployment-exchange"
     };
     for (size_t i = 0; i < sizeof(required) / sizeof(required[0]); i++) {
